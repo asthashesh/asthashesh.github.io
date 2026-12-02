@@ -1,6 +1,7 @@
 /* ==========================================================================
    Astha Shesh — Interactive Behaviors
-   Header scroll state, mobile menu, gallery filters, lightbox & order helper
+   Header scroll state, mobile menu, individual spotlight showcase,
+   lightbox modal & direct cake inquiry composer
    ========================================================================== */
 
 (function () {
@@ -61,11 +62,145 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Creations Gallery Category Filter
+  // 4. Individual Creations Spotlight Showcase + Lightbox
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const galleryCards = Array.from(document.querySelectorAll('.creation-card'));
+  const thumbButtons = Array.from(document.querySelectorAll('.thumb-btn'));
+  const showcaseMediaBtn = document.getElementById('showcaseMediaBtn');
+  const showcaseImage = document.getElementById('showcaseImage');
+  const showcaseCounter = document.getElementById('showcaseCounter');
+  const showcaseCategory = document.getElementById('showcaseCategory');
+  const showcaseTitle = document.getElementById('showcaseTitle');
+  const showcaseDesc = document.getElementById('showcaseDesc');
+  const showcaseChips = document.getElementById('showcaseChips');
+  const showcaseInquireLink = document.getElementById('showcaseInquireLink');
+  const showcasePrev = document.getElementById('showcasePrev');
+  const showcaseNext = document.getElementById('showcaseNext');
 
-  if (filterButtons.length > 0 && galleryCards.length > 0) {
+  const lightbox = document.getElementById('creationLightbox');
+  const lbImg = document.getElementById('lightboxImage');
+  const lbCategory = document.getElementById('lightboxCategory');
+  const lbTitle = document.getElementById('lightboxTitle');
+  const lbDesc = document.getElementById('lightboxDesc');
+  const lbOrderLink = document.getElementById('lightboxOrderLink');
+  const lbClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
+  const lbPrev = document.getElementById('lightboxPrev');
+  const lbNext = document.getElementById('lightboxNext');
+
+  if (thumbButtons.length > 0 && showcaseImage) {
+    let visibleThumbs = thumbButtons.slice();
+    let currentIndex = 0;
+
+    const padTwo = (n) => String(n).padStart(2, '0');
+
+    const buildWhatsAppLink = (title) => {
+      const text = encodeURIComponent(
+        `Hi Chef Astha! I loved your "${title}" creation on your website and would like to inquire about ordering a custom cake.`
+      );
+      return `https://wa.me/918827811220?text=${text}`;
+    };
+
+    const syncLightbox = (thumb) => {
+      if (!lightbox) return;
+      lbImg.src = thumb.dataset.src || '';
+      lbImg.alt = thumb.dataset.alt || '';
+      lbCategory.textContent = thumb.dataset.categoryLabel || '';
+      lbTitle.textContent = thumb.dataset.title || '';
+      lbDesc.textContent = thumb.dataset.description || '';
+      if (lbOrderLink) {
+        lbOrderLink.href = buildWhatsAppLink(thumb.dataset.title || 'custom cake');
+      }
+    };
+
+    const selectCreation = (index, animate = true) => {
+      if (visibleThumbs.length === 0) return;
+      currentIndex = (index + visibleThumbs.length) % visibleThumbs.length;
+      const thumb = visibleThumbs[currentIndex];
+
+      thumbButtons.forEach((btn) => {
+        const isActive = btn === thumb;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+
+      const applyContent = () => {
+        showcaseImage.src = thumb.dataset.src || '';
+        showcaseImage.alt = thumb.dataset.alt || '';
+        showcaseImage.style.objectPosition = thumb.dataset.pos || 'center center';
+        showcaseCounter.textContent = `${padTwo(currentIndex + 1)} / ${padTwo(visibleThumbs.length)}`;
+        showcaseCategory.textContent = thumb.dataset.categoryLabel || '';
+        showcaseTitle.textContent = thumb.dataset.title || '';
+        showcaseDesc.textContent = thumb.dataset.description || '';
+
+        if (showcaseChips) {
+          const chips = (thumb.dataset.chips || '').split('|').filter(Boolean);
+          showcaseChips.innerHTML = '';
+          chips.forEach((chipText) => {
+            const span = document.createElement('span');
+            span.className = 'showcase-chip';
+            span.textContent = chipText;
+            showcaseChips.appendChild(span);
+          });
+        }
+
+        if (showcaseInquireLink) {
+          showcaseInquireLink.href = buildWhatsAppLink(thumb.dataset.title || 'custom cake');
+        }
+
+        if (lightbox && lightbox.classList.contains('is-open')) {
+          syncLightbox(thumb);
+        }
+      };
+
+      if (animate && showcaseMediaBtn) {
+        showcaseMediaBtn.classList.add('is-switching');
+        window.setTimeout(() => {
+          applyContent();
+          showcaseMediaBtn.classList.remove('is-switching');
+        }, 120);
+      } else {
+        applyContent();
+      }
+    };
+
+    // Thumbnail clicks
+    thumbButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = visibleThumbs.indexOf(btn);
+        if (idx >= 0) selectCreation(idx);
+      });
+    });
+
+    // Prev / Next arrows
+    if (showcasePrev) {
+      showcasePrev.addEventListener('click', () => selectCreation(currentIndex - 1));
+    }
+    if (showcaseNext) {
+      showcaseNext.addEventListener('click', () => selectCreation(currentIndex + 1));
+    }
+
+    // Touch swipe on showcase image
+    if (showcaseMediaBtn) {
+      let touchStartX = 0;
+      showcaseMediaBtn.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        },
+        { passive: true }
+      );
+      showcaseMediaBtn.addEventListener(
+        'touchend',
+        (e) => {
+          const deltaX = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 45) {
+            selectCreation(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Category Filters
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const category = btn.dataset.filter;
@@ -74,136 +209,164 @@
           b.setAttribute('aria-pressed', String(b === btn));
         });
 
-        galleryCards.forEach((card) => {
-          const match = category === 'all' || card.dataset.category === category;
-          card.classList.toggle('is-hidden', !match);
+        thumbButtons.forEach((thumb) => {
+          const match = category === 'all' || thumb.dataset.category === category;
+          thumb.classList.toggle('is-hidden', !match);
         });
+
+        visibleThumbs = thumbButtons.filter((t) => !t.classList.contains('is-hidden'));
+        selectCreation(0, true);
       });
     });
+
+    // Lightbox open / close / keyboard
+    if (lightbox && showcaseMediaBtn && lbClose) {
+      const openLightbox = () => {
+        const currentThumb = visibleThumbs[currentIndex];
+        if (!currentThumb) return;
+        syncLightbox(currentThumb);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      showcaseMediaBtn.addEventListener('click', openLightbox);
+      lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', () => selectCreation(currentIndex - 1, false));
+      if (lbNext) lbNext.addEventListener('click', () => selectCreation(currentIndex + 1, false));
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') selectCreation(currentIndex - 1, false);
+        if (event.key === 'ArrowRight') selectCreation(currentIndex + 1, false);
+      });
+    }
   }
 
-  // 5. Creations Lightbox Viewer
-  const lightbox = document.getElementById('creationLightbox');
-  if (lightbox && galleryCards.length > 0) {
-    const lbImg = document.getElementById('lightboxImage');
-    const lbCategory = document.getElementById('lightboxCategory');
-    const lbTitle = document.getElementById('lightboxTitle');
-    const lbDesc = document.getElementById('lightboxDesc');
-    const lbOrderLink = document.getElementById('lightboxOrderLink');
-    const lbClose = lightbox.querySelector('.lightbox-close');
-    const lbPrev = document.getElementById('lightboxPrev');
-    const lbNext = document.getElementById('lightboxNext');
-
-    let visibleCards = galleryCards;
-    let currentIndex = 0;
-
-    const renderLightbox = (index) => {
-      visibleCards = galleryCards.filter((c) => !c.classList.contains('is-hidden'));
-      if (visibleCards.length === 0) return;
-      currentIndex = (index + visibleCards.length) % visibleCards.length;
-
-      const card = visibleCards[currentIndex];
-      const img = card.querySelector('img');
-      const title = card.dataset.title || '';
-      const category = card.dataset.categoryLabel || '';
-      const desc = card.dataset.description || '';
-
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lbCategory.textContent = category;
-      lbTitle.textContent = title;
-      lbDesc.textContent = desc;
-
-      if (lbOrderLink) {
-        const waText = encodeURIComponent(
-          `Hi Chef Astha! I loved your "${title}" creation on your website and would like to inquire about ordering a custom cake.`
-        );
-        lbOrderLink.href = `https://wa.me/918827811220?text=${waText}`;
-      }
-    };
-
-    const openLightbox = (card) => {
-      visibleCards = galleryCards.filter((c) => !c.classList.contains('is-hidden'));
-      const idx = visibleCards.indexOf(card);
-      renderLightbox(idx >= 0 ? idx : 0);
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      lbClose.focus();
-    };
-
-    const closeLightbox = () => {
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    };
-
-    galleryCards.forEach((card) => {
-      const trigger = card.querySelector('.creation-media');
-      if (trigger) {
-        trigger.addEventListener('click', () => openLightbox(card));
-      }
-    });
-
-    lbClose.addEventListener('click', closeLightbox);
-    lbPrev.addEventListener('click', () => renderLightbox(currentIndex - 1));
-    lbNext.addEventListener('click', () => renderLightbox(currentIndex + 1));
-
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (!lightbox.classList.contains('is-open')) return;
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
-      if (event.key === 'ArrowRight') renderLightbox(currentIndex + 1);
-    });
-  }
-
-  // 6. Order Page Direct Inquiry Composer (WhatsApp & Email)
+  // 5. Order Page Direct Email Submission (FormSubmit) + WhatsApp Option
   const inquiryForm = document.getElementById('directInquiryForm');
   if (inquiryForm) {
+    const submitBtn = document.getElementById('submitOrderBtn');
     const whatsappBtn = document.getElementById('sendWhatsAppBtn');
-    const emailBtn = document.getElementById('sendEmailBtn');
+    const statusBox = document.getElementById('orderFormStatus');
 
-    const buildMessage = () => {
-      const name = document.getElementById('custName').value.trim() || 'A future customer';
-      const occasion = document.getElementById('custOccasion').value || 'Celebration Cake';
-      const date = document.getElementById('custDate').value || 'Flexible / To be discussed';
-      const servings = document.getElementById('custServings').value || 'Not decided yet';
-      const notes = document.getElementById('custNotes').value.trim();
+    const getFormValues = () => ({
+      name: document.getElementById('custName').value.trim(),
+      email: document.getElementById('custEmail').value.trim(),
+      phone: document.getElementById('custPhone').value.trim(),
+      date: document.getElementById('custDate').value,
+      occasion: document.getElementById('custOccasion').value || 'Celebration Cake',
+      servings: document.getElementById('custServings').value || 'Not decided yet',
+      notes: document.getElementById('custNotes').value.trim(),
+    });
 
-      let lines = [
+    const buildWhatsAppMessage = () => {
+      const v = getFormValues();
+      const lines = [
         `Hi Chef Astha!`,
         `I'd love to inquire about a custom cake order.`,
         ``,
-        `• Name: ${name}`,
-        `• Occasion / Style: ${occasion}`,
-        `• Celebration Date: ${date}`,
-        `• Approximate Servings: ${servings}`,
-      ];
+        `• Name: ${v.name || 'A future customer'}`,
+        v.email ? `• Email: ${v.email}` : null,
+        v.phone ? `• Phone: ${v.phone}` : null,
+        `• Occasion / Style: ${v.occasion}`,
+        `• Celebration Date: ${v.date || 'Flexible / To be discussed'}`,
+        `• Approximate Servings: ${v.servings}`,
+        v.notes ? `• Flavor / Design Notes: ${v.notes}` : null,
+        ``,
+        `Looking forward to hearing from you!`,
+      ].filter((line) => line !== null);
 
-      if (notes) {
-        lines.push(`• Flavor / Design Notes: ${notes}`);
-      }
-
-      lines.push(``, `Looking forward to hearing from you!`);
       return lines.join('\n');
     };
 
+    const showStatus = (type, message) => {
+      if (!statusBox) return;
+      statusBox.className = `form-status is-visible form-status--${type}`;
+      statusBox.textContent = message;
+    };
+
+    inquiryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!inquiryForm.reportValidity()) return;
+
+      const v = getFormValues();
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Order Inquiry…';
+      }
+
+      if (statusBox) {
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+      }
+
+      try {
+        const payload = {
+          'Customer Name': v.name,
+          email: v.email,
+          _replyto: v.email,
+          'Phone / WhatsApp': v.phone,
+          'Celebration Date': v.date,
+          'Occasion / Cake Style': v.occasion,
+          'Approximate Servings': v.servings,
+          'Flavor & Design Notes': v.notes || 'None specified',
+          _subject: `New Custom Cake Order Inquiry from ${v.name}`,
+          _template: 'table',
+        };
+
+        const response = await fetch('https://formsubmit.co/ajax/asthashesh03@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok && (data.success === 'true' || data.success === true)) {
+          showStatus(
+            'success',
+            `Thank you, ${v.name}! Your cake order inquiry has been emailed to Chef Astha. She will get back to you soon at ${v.email}.`
+          );
+          inquiryForm.reset();
+        } else {
+          throw new Error(data.message || 'Unable to send right now.');
+        }
+      } catch (_err) {
+        showStatus(
+          'error',
+          'Could not submit automatically right now (this requires opening the site over http/https with an internet connection). You can use the "Send via WhatsApp" button or email asthashesh03@gmail.com directly.'
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      }
+    });
+
     if (whatsappBtn) {
       whatsappBtn.addEventListener('click', () => {
-        const url = `https://wa.me/918827811220?text=${encodeURIComponent(buildMessage())}`;
+        const url = `https://wa.me/918827811220?text=${encodeURIComponent(buildWhatsAppMessage())}`;
         window.open(url, '_blank', 'noopener,noreferrer');
-      });
-    }
-
-    if (emailBtn) {
-      emailBtn.addEventListener('click', () => {
-        const subject = encodeURIComponent('Custom Cake Inquiry — Astha Shesh');
-        const body = encodeURIComponent(buildMessage());
-        window.location.href = `mailto:asthashesh03@gmail.com?subject=${subject}&body=${body}`;
       });
     }
   }

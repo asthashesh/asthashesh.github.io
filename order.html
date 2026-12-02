@@ -9,11 +9,11 @@
       content="Online custom cake ordering for Chef Astha Shesh is coming soon. In the meantime, place custom cake inquiries directly via WhatsApp, email, or Instagram."
     />
 
-    <!-- Favicon -->
+    <!-- Favicon (One-Tier Cake Line Doodle) -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23205847'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23edd068' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='bold' fill='%23fdf7de'%3EAS%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23fdf7de' stroke='%23205847' stroke-width='1.5'/%3E%3Cpath d='M20 5.5C21.6 7.7 22 9.2 22 10.3a2 2 0 1 1-4 0c0-1.1.4-2.6 2-4.8Z' fill='%23edd068' stroke='%23205847' stroke-width='1.3' stroke-linejoin='round'/%3E%3Crect x='18.8' y='12.3' width='2.4' height='5.2' rx='1' fill='none' stroke='%23205847' stroke-width='1.4'/%3E%3Cpath d='M10 20c0-1.4 1.1-2.5 2.5-2.5h15c1.4 0 2.5 1.1 2.5 2.5v10.5H10V20Z' fill='none' stroke='%23205847' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M10 22.8q2.5 2.4 5 0t5 0 5 0 5 0' fill='none' stroke='%23205847' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M7.5 30.5h25' stroke='%23205847' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"
     />
 
     <!-- Fonts -->
@@ -32,18 +32,27 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand" aria-label="Astha Shesh Home">
-          <span class="brand-mark" aria-hidden="true">AS</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 2.6v1.2M15.4 6.4l1 .7M24.6 6.4l-1 .7" stroke-width="1.4" />
+              <path d="M20 5.4c1.65 2.2 2.1 3.7 2.1 4.9a2.1 2.1 0 1 1-4.2 0c0-1.2.45-2.7 2.1-4.9Z" fill="#edd068" />
+              <rect x="18.75" y="12.5" width="2.5" height="5.2" rx="1" />
+              <path d="M9.5 20.2c0-1.4 1.1-2.5 2.5-2.5h16c1.4 0 2.5 1.1 2.5 2.5v11.3h-21V20.2Z" />
+              <path d="M9.5 23.2q2.625 2.6 5.25 0t5.25 0 5.25 0 5.25 0" />
+              <path d="M6.8 31.5h26.4" />
+            </svg>
+          </span>
           <span class="brand-text">
             <span class="brand-name">Astha Shesh</span>
-            <span class="brand-role">Pastry Chef &amp; Chocolatier</span>
+            <span class="brand-role">Pastry Chef</span>
           </span>
         </a>
 
         <nav class="nav-desktop" aria-label="Primary navigation">
           <ul class="nav-links">
-            <li><a href="index.html#about" class="nav-link">About</a></li>
+            <li><a href="index.html#about" class="nav-link">Specialties</a></li>
             <li><a href="index.html#creations" class="nav-link">Creations</a></li>
-            <li><a href="index.html#journey" class="nav-link">Journey</a></li>
+            <li><a href="index.html#journey" class="nav-link">Timeline</a></li>
             <li><a href="index.html#contact" class="nav-link">Contact</a></li>
           </ul>
           <a href="order.html" class="btn btn--butter btn--sm" aria-current="page">
@@ -91,7 +100,7 @@
           <p class="order-hero-lead">
             We're crafting a seamless online ordering experience where you'll be able to select
             flavors, sizes, custom themes, and pickup dates directly from this page. While we put the
-            finishing glaze on it, you can still place a bespoke cake inquiry directly with Chef Astha
+            finishing glaze on it, you can still place a custom cake inquiry directly with Chef Astha
             via WhatsApp, email, or Instagram.
           </p>
 
@@ -239,26 +248,67 @@
             </div>
 
             <div class="inquiry-box reveal">
-              <h2>Quick Cake Inquiry Builder</h2>
+              <h2>Custom Cake Order Inquiry</h2>
               <p class="inquiry-box-sub">
-                Fill in a few quick details below — we'll prepare a ready-to-send message for WhatsApp
-                or Email so nothing gets missed.
+                Share your celebration details below — your order inquiry will be emailed directly to
+                Chef Astha, or you can send it via WhatsApp.
               </p>
 
-              <form id="directInquiryForm" class="inquiry-form" onsubmit="return false;">
+              <form
+                id="directInquiryForm"
+                class="inquiry-form"
+                action="https://formsubmit.co/asthashesh03@gmail.com"
+                method="POST"
+              >
+                <!-- FormSubmit Email Settings -->
+                <input type="hidden" name="_subject" value="New Custom Cake Order Inquiry — Astha Shesh" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" />
+
                 <div class="field">
-                  <label for="custName">Your Name</label>
-                  <input id="custName" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" />
+                  <label for="custName">Your Name *</label>
+                  <input
+                    id="custName"
+                    name="Customer Name"
+                    type="text"
+                    placeholder="e.g. Emily Rose"
+                    autocomplete="name"
+                    required
+                  />
                 </div>
 
                 <div class="field">
-                  <label for="custDate">Celebration Date</label>
-                  <input id="custDate" type="date" />
+                  <label for="custEmail">Your Email *</label>
+                  <input
+                    id="custEmail"
+                    name="email"
+                    type="email"
+                    placeholder="e.g. emily@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="custPhone">Phone / WhatsApp *</label>
+                  <input
+                    id="custPhone"
+                    name="Phone / WhatsApp"
+                    type="tel"
+                    placeholder="e.g. +91 98765 43210"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="custDate">Celebration Date *</label>
+                  <input id="custDate" name="Celebration Date" type="date" required />
                 </div>
 
                 <div class="field">
                   <label for="custOccasion">Occasion / Cake Style</label>
-                  <select id="custOccasion">
+                  <select id="custOccasion" name="Occasion / Cake Style">
                     <option value="Botanical / Floral Celebration Cake">Botanical / Floral Celebration Cake</option>
                     <option value="Custom Theme / Vintage Piped Cake">Custom Theme / Vintage Piped Cake</option>
                     <option value="Fresh Fruit / Strawberry Gateau">Fresh Fruit / Strawberry Gateau</option>
@@ -270,7 +320,7 @@
 
                 <div class="field">
                   <label for="custServings">Approximate Servings</label>
-                  <select id="custServings">
+                  <select id="custServings" name="Approximate Servings">
                     <option value="6 – 10 guests (Half kg / 1 kg)">6 – 10 guests (Half kg / 1 kg)</option>
                     <option value="12 – 20 guests (1.5 kg – 2 kg)">12 – 20 guests (1.5 kg – 2 kg)</option>
                     <option value="25 – 40 guests (Two-tier)">25 – 40 guests (Two-tier)</option>
@@ -282,25 +332,27 @@
                   <label for="custNotes">Flavor Ideas, Eggless Preference or Theme Notes</label>
                   <textarea
                     id="custNotes"
+                    name="Flavor &amp; Design Notes"
                     placeholder="Tell us about preferred flavors (e.g. dark chocolate raspberry, fresh strawberry cream, vanilla bean), colors, or message on the cake..."
                   ></textarea>
                 </div>
 
                 <div class="inquiry-actions">
-                  <button type="button" id="sendWhatsAppBtn" class="btn btn--primary">
-                    Send via WhatsApp
+                  <button type="submit" id="submitOrderBtn" class="btn btn--primary">
+                    Submit Order Inquiry
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </button>
-                  <button type="button" id="sendEmailBtn" class="btn btn--butter">
-                    Send via Email
+                  <button type="button" id="sendWhatsAppBtn" class="btn btn--butter">
+                    Send via WhatsApp
                   </button>
                 </div>
 
+                <div id="orderFormStatus" class="form-status" role="status" aria-live="polite"></div>
+
                 <p class="inquiry-note">
-                  Opens WhatsApp (+91 88278 11220) or your mail app (asthashesh03@gmail.com) directly —
-                  no account required.
+                  Order inquiries are emailed directly to Chef Astha at asthashesh03@gmail.com.
                 </p>
               </form>
             </div>
@@ -314,10 +366,19 @@
       <div class="container">
         <div class="footer-inner">
           <a href="index.html" class="brand footer-brand">
-            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 2.6v1.2M15.4 6.4l1 .7M24.6 6.4l-1 .7" stroke-width="1.4" />
+                <path d="M20 5.4c1.65 2.2 2.1 3.7 2.1 4.9a2.1 2.1 0 1 1-4.2 0c0-1.2.45-2.7 2.1-4.9Z" fill="#edd068" />
+                <rect x="18.75" y="12.5" width="2.5" height="5.2" rx="1" />
+                <path d="M9.5 20.2c0-1.4 1.1-2.5 2.5-2.5h16c1.4 0 2.5 1.1 2.5 2.5v11.3h-21V20.2Z" />
+                <path d="M9.5 23.2q2.625 2.6 5.25 0t5.25 0 5.25 0 5.25 0" />
+                <path d="M6.8 31.5h26.4" />
+              </svg>
+            </span>
             <span class="brand-text">
               <span class="brand-name">Astha Shesh</span>
-              <span class="brand-role">Pastry Chef &amp; Culinary Artist</span>
+              <span class="brand-role">Pastry Chef</span>
             </span>
           </a>
 

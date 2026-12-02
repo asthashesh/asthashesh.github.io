@@ -1,4 +1,4 @@
-# Astha Shesh — Pastry Chef, Chocolatier & Culinary Artist
+# Astha Shesh — Pastry Chef
 
 Personal portfolio and custom cake inquiry website for **Chef Astha Shesh**, hosted on GitHub Pages (`asthashesh.github.io`).
 
