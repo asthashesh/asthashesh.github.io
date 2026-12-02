@@ -139,28 +139,38 @@
           <div class="hero-visual">
             <div class="portrait-stage">
               <div class="portrait-backdrop" aria-hidden="true"></div>
-              <div class="portrait-frame">
-                <img
-                  src="assets/images/astha-portrait.jpg"
-                  alt="Chef Astha Shesh smiling at an outdoor café table"
-                  width="960"
-                  height="1280"
-                />
-              </div>
-              <div class="portrait-badge">
-                <span class="portrait-badge-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path
-                      d="M12 3l2.2 4.6 5.1.7-3.7 3.6.9 5.1L12 14.6 7.5 17l.9-5.1-3.7-3.6 5.1-.7L12 3z"
-                      stroke-linejoin="round"
+              <button
+                type="button"
+                id="portraitFlip"
+                class="portrait-flip"
+                aria-pressed="false"
+                aria-label="Flip Astha's photo"
+              >
+                <span class="portrait-flip-inner">
+                  <span class="portrait-face portrait-face--front">
+                    <img
+                      src="assets/images/astha-portrait.jpg"
+                      alt="Chef Astha Shesh smiling at an outdoor café table"
+                      width="960"
+                      height="1280"
                     />
-                  </svg>
+                  </span>
+                  <span class="portrait-face portrait-face--back" aria-hidden="true">
+                    <span class="portrait-back-inner">
+                      <span class="portrait-back-text">Nothing to see here!</span>
+                    </span>
+                  </span>
                 </span>
-                <div>
-                  <div class="portrait-badge-title">Chef Astha Shesh</div>
-                  <div class="portrait-badge-sub">Pastry Chef</div>
-                </div>
-              </div>
+              </button>
+              <button
+                type="button"
+                id="portraitBadge"
+                class="portrait-badge"
+                aria-label="Dismiss Astha Shesh badge"
+              >
+                <span class="portrait-badge-title">Astha Shesh</span>
+                <span class="portrait-badge-sub">Pastry Chef</span>
+              </button>
             </div>
           </div>
         </div>
@@ -218,16 +228,6 @@
               </div>
               <h3>Viennoiserie &amp; Artisanal Breads</h3>
               <p>Laminated breakfast pastries, croissants, rustic breads, cookies, and delicate tea cakes.</p>
-            </article>
-
-            <article class="craft-card">
-              <div class="craft-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <h3>Sugar &amp; Chocolate Showpieces</h3>
-              <p>Sculptural pulled-sugar and molded-chocolate display artistry crafted for visual drama.</p>
             </article>
 
             <article class="craft-card">
@@ -533,8 +533,7 @@
             <span class="eyebrow">Milestones</span>
             <h2 class="section-title">Journey &amp; <em>Credentials</em></h2>
             <p class="section-subtitle">
-              A high-level timeline of Astha's culinary training, kitchens, APCA diplomas, and
-              university degree.
+              The chapters that shaped my craft.
             </p>
           </div>
 

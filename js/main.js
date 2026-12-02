@@ -43,6 +43,71 @@
     });
   }
 
+  // 2a. Portrait Photo 3D Flip Easter Egg
+  const portraitFlip = document.getElementById('portraitFlip');
+  if (portraitFlip) {
+    const backFace = portraitFlip.querySelector('.portrait-face--back');
+    portraitFlip.addEventListener('click', () => {
+      const isFlipped = portraitFlip.classList.toggle('is-flipped');
+      portraitFlip.setAttribute('aria-pressed', String(isFlipped));
+      if (backFace) {
+        backFace.setAttribute('aria-hidden', String(!isFlipped));
+      }
+    });
+  }
+
+  // 2b. Portrait Badge Poof-Dismiss Interaction
+  const portraitBadge = document.getElementById('portraitBadge');
+  if (portraitBadge) {
+    portraitBadge.addEventListener('click', () => {
+      if (portraitBadge.classList.contains('is-poofing')) return;
+
+      const stage = portraitBadge.closest('.portrait-stage');
+      if (stage) {
+        const badgeRect = portraitBadge.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        const originX = badgeRect.left - stageRect.left + badgeRect.width / 2;
+        const originY = badgeRect.top - stageRect.top + badgeRect.height / 2;
+
+        const burst = document.createElement('div');
+        burst.className = 'poof-burst';
+        burst.style.left = `${originX}px`;
+        burst.style.top = `${originY}px`;
+
+        const puffs = [
+          { tx: -46, ty: -24, size: 22, color: '#ffffff', dur: '0.52s' },
+          { tx: -18, ty: -38, size: 16, color: '#fdf7de', dur: '0.48s' },
+          { tx: 16, ty: -34, size: 20, color: '#dcf0e4', dur: '0.54s' },
+          { tx: 48, ty: -18, size: 18, color: '#ffffff', dur: '0.5s' },
+          { tx: 54, ty: 12, size: 14, color: '#f8e8ab', dur: '0.46s' },
+          { tx: 22, ty: 32, size: 22, color: '#ffffff', dur: '0.55s' },
+          { tx: -16, ty: 34, size: 17, color: '#dcf0e4', dur: '0.5s' },
+          { tx: -50, ty: 14, size: 19, color: '#fdf7de', dur: '0.52s' },
+          { tx: 0, ty: -4, size: 28, color: 'rgba(255, 255, 255, 0.92)', dur: '0.42s' },
+        ];
+
+        puffs.forEach((p) => {
+          const puff = document.createElement('span');
+          puff.className = 'poof-puff';
+          puff.style.setProperty('--tx', `${p.tx}px`);
+          puff.style.setProperty('--ty', `${p.ty}px`);
+          puff.style.setProperty('--size', `${p.size}px`);
+          puff.style.setProperty('--color', p.color);
+          puff.style.setProperty('--dur', p.dur);
+          burst.appendChild(puff);
+        });
+
+        stage.appendChild(burst);
+        window.setTimeout(() => burst.remove(), 600);
+      }
+
+      portraitBadge.classList.add('is-poofing');
+      window.setTimeout(() => {
+        portraitBadge.hidden = true;
+      }, 370);
+    });
+  }
+
   // 3. Scroll Reveal Observer
   const revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length > 0 && 'IntersectionObserver' in window) {
